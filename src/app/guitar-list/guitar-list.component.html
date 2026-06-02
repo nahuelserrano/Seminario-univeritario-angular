@@ -1,0 +1,34 @@
+<section class="guitar-stock">
+  <h2 class="h4 mb-3">Stock de guitarras</h2>
+
+  <div class="row row-cols-2 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let guitar of guitars">
+      <div class="card h-100 shadow-sm" [ngClass]="{ 'sale': guitar.clearence }">
+        <img [src]="guitar.image" class="card-img-top guitar-image" [alt]="guitar.name">
+
+        <div class="card-body d-flex flex-column">
+          <h3 class="card-title h5">{{ guitar.name }}</h3>
+          <p class="card-text text-muted mb-2">{{ guitar.type }}</p>
+
+          <div class="mt-auto">
+            <p class="mb-1">
+              <strong>Precio:</strong> {{ guitar.price | currency:'ARS':'symbol':'1.0-0' }}
+            </p>
+            <span class="badge" [class.text-bg-success]="guitar.stock > 10" [class.text-bg-warning]="guitar.stock <= 10">
+              Stock: {{ guitar.stock }}
+            </span>
+          </div>
+          <div class="mt-3">
+            <P class="badge bg-danger" *ngIf="guitar.stock == 0">
+              SIN STOCK
+            <P>
+          </div>
+           <app-input-number [(quantity)]="guitar.quantity" [max]="guitar.stock" [quantity]="guitar.quantity" *ngIf="guitar.stock > 0"></app-input-number>
+           <button class="btn btn-primary w-100 mt-2" (click)="addToCart(guitar)" [disabled]="guitar.stock === 0">
+            Agregar al carrito  
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

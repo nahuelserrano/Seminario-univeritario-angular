@@ -1,0 +1,7 @@
+<h3>Carrito de Compras</h3>
+<ul>
+    <li *ngFor="let guitar of shopList">
+        {{guitar.name}} - {{guitar.price | currency}} : {{guitar.quantity}}
+        <button class="btn btn-danger btn-sm" (click)="deleteGuitar(guitar)">Eliminar</button>
+    </li>
+</ul>
